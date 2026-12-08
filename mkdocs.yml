@@ -1,0 +1,67 @@
+site_name: C038 Ciberseguretat i hacking ètic
+site_description: Teoria del mòdul C038 (MP22) Ciberseguretat i hacking ètic – CFGS ASIX perfil ciberseguretat, 2n curs
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/C038-Ciberseguretat-hacking-etic/
+repo_url: https://github.com/diegogonzalez48/C038-Ciberseguretat-hacking-etic
+repo_name: C038-Ciberseguretat-hacking-etic
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: blue grey
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - Laboratori i normes: laboratori.md
+  - "RA2 · Anàlisi de la seguretat":
+      - "A1 · Hacking ètic i marc legal": a1-etica-legal.md
+      - "A2 · Recollida d'informació i OSINT": a2-recollida-osint.md
+      - "A3 · Vulnerabilitats i protocols": a3-vulnerabilitats.md
+      - "A4 · Xarxa local i sense fils": a4-xarxa-wifi.md
+      - "A5 · Aplicacions web": a5-web.md
+      - "A6 · Explotació i informe de pentest": a6-explotacio.md
+  - "RA1 · Solucions a ciberatacs":
+      - "A7 · Anàlisi forense": a7-forense.md
+      - "A8 · Informe i pla de contingència": a8-informe-contingencia.md
+  - Bibliografia i certificacions: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
