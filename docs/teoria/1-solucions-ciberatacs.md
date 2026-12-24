@@ -298,7 +298,7 @@ Per a una organització, l'interès és saber si **les seves dades hi han apareg
 | **NIS2** | CSIRT o autoritat | Alerta en 24 h, notificació en 72 h, informe final en un mes |
 | **ENS** | CCN-CERT | Segons la perillositat |
 
-NIS2 afecta entitats essencials i importants. A desembre de 2026, Espanya encara no ha publicat la llei que la transposa: cal comprovar-ne l'estat.
+NIS2 afecta entitats essencials i importants. A desembre de 2026, Espanya encara no ha publicat la llei que la transposa: cal comprovar-ne l'estat. Mentrestant s'apliquen el Reial decret llei 12/2018 i, al sector públic i els seus proveïdors, l'ENS.
 
 ## 1.7 Plans de contingència per garantir la resiliència
 
@@ -381,6 +381,216 @@ Un pla que no s'ha provat és una suposició. I s'ha de poder llegir quan **no h
 | Accés remot exposat | Tancar-lo | VPN i confiança zero |
 | Proveïdor compromès | Tallar la connexió | Mínim privilegi i segmentació per a tercers |
 | Persona interna | Retirar accessos, assessorament jurídic | Separació de funcions, registres |
+
+## Aprofundiment
+
+### Cas forense: la data que no quadra
+
+S'investiga una imatge de disc petita. Primer, la integritat (sortides reals d'un laboratori amb fitxers inofensius):
+
+```text
+$ sha256sum disc.img copia.img
+b83d495cc26c0e2c…4154ce8e02f  disc.img
+b83d495cc26c0e2c…4154ce8e02f  copia.img       ← còpia idèntica: es treballa amb aquesta
+
+$ printf X >> copia.img && sha256sum copia.img
+26e58413352409b5…42d1ccfb7    copia.img       ← un sol byte de més
+```
+
+El resum s'anota **abans** de començar i es torna a calcular al final. Si coincideix, l'anàlisi no ha tocat res.
+
+Després, la **línia de temps** amb The Sleuth Kit:
+
+```bash
+fls -r -m / copia.img > cos.txt
+mactime -b cos.txt -z UTC -d
+```
+
+```text
+Fri Jan 05 2024 09:00:00  m...  /actualitza.sh
+Mon Nov 30 2026 15:00:00  macb  /clients.csv
+Tue Dec 01 2026 08:00:00  macb  /index.html
+Mon Dec 14 2026 02:20:15  .acb  /actualitza.sh
+```
+
+`actualitza.sh` surt **dues vegades**. El detall ho aclareix:
+
+```text
+$ istat -z UTC copia.img 14
+File Modified:   2024-01-05 09:00:00 (UTC)
+Inode Modified:  2026-12-14 02:20:15 (UTC)
+File Created:    2026-12-14 02:20:15 (UTC)
+```
+
+Diu que es va modificar **gairebé tres anys abans de ser creat** en aquest disc. Hi ha dues explicacions:
+
+| Hipòtesi | Què s'hi esperaria |
+| --- | --- |
+| Es va **copiar** conservant la data original (`cp -p`, un arxiu `tar`) | Altres fitxers del mateix paquet amb dates semblants |
+| Algú va **falsejar** la data (`touch -d`) perquè semblés antic | Un fitxer sol, a una hora estranya, en un lloc on no toca |
+
+La data de modificació la pot canviar qualsevol amb `touch`; la de **canvi de metadades** (C) la posa el nucli i no es pot triar amb una ordre normal. El fet és la discrepància. «Falsejament» és una **inferència** que s'ha de sostenir amb una altra font: qui tenia sessió oberta a les 02:20?
+
+### Reconèixer un fitxer amb YARA
+
+```text
+rule Tasca_Lab {
+  strings:
+    $a = "tasca de prova del laboratori"
+    $b = "#!/bin/sh"
+  condition:
+    $b at 0 and $a
+}
+```
+
+```text
+$ yara -s regla.yar actualitza.sh
+Tasca_Lab actualitza.sh
+0xc:$a: tasca de prova del laboratori
+0x0:$b: #!/bin/sh
+```
+
+La regla mira **contingut**, no el nom ni el resum: si canvien una línia que no surt a la regla, encara el troba. Una bona regla combina diversos trets propis; una cadena comuna, com només `#!/bin/sh`, marcaria mig sistema. Abans de fer-la servir es prova contra fitxers **bons**.
+
+### Una detecció escrita amb Sigma
+
+Sigma descriu què s'ha de buscar als registres, sense dependre del producte:
+
+```yaml
+title: Usuari afegit a un grup privilegiat fora d'horari
+logsource: { product: windows, service: security }
+detection:
+  selection: { EventID: [4728, 4732] }
+  condition: selection
+falsepositives: [Manteniment planificat]
+level: high
+tags: [attack.persistence, attack.t1098]
+```
+
+El filtre horari s'afegeix al SIEM. Esdeveniments de Windows que convé conèixer:
+
+| Codi | Què registra |
+| --- | --- |
+| **4624 / 4625** | Inici de sessió correcte / fallit. El **tipus** diu com: 2 a la consola, 3 per xarxa, 10 per escriptori remot |
+| **4672** | Sessió amb privilegis especials |
+| **4688** | Procés creat (si s'ha activat) |
+| **4720** | Compte creat |
+| **4728 / 4732** | Membre afegit a un grup global / local |
+| **1102** | **Registre de seguretat esborrat** |
+
+### Per què els registres s'han d'enviar fora
+
+Cada línia es pot encadenar amb el resum de l'anterior. Els quatre fets de la cronologia, i els mateixos després de canviar **només el tercer**:
+
+```text
+original   459c12749710  93f24a032d07  a839ca1499ec  cfd8fbe91ad9
+modificat  459c12749710  93f24a032d07  a11d88a2fc8f  f217057f3ec3
+```
+
+El tercer resum canvia **i també el quart**: no es pot retocar una línia sense refer tota la resta. Si l'últim resum s'ha enviat cada hora a un altre servidor, la manipulació queda al descobert. És la idea que hi ha darrere dels registres immutables i del segellat de `journald`.
+
+### De la cronologia a les tècniques
+
+El cas de l'apartat 1.2, traduït a MITRE ATT&CK:
+
+| Fet | Tàctica | Tècnica | Què ho hauria detectat o aturat |
+| --- | --- | --- | --- |
+| VPN amb un compte vàlid des d'un lloc inusual | Accés inicial | T1078 Comptes vàlids; T1133 Serveis remots externs | MFA resistent a la pesca; alerta de viatge impossible |
+| Es crea `suport2` | Persistència | T1136 Crear un compte | Alerta 4720 fora d'horari |
+| 4 GB a un núvol extern | Extracció | T1567 Extracció a un servei web | Límit i alerta de volum de sortida |
+
+Repetit amb diversos incidents, el mapa mostra **on no veiem res**. L'objectiu no és cobrir tota la matriu, sinó les tècniques que fan servir els qui ataquen organitzacions com la nostra.
+
+### Quin grau de confiança?
+
+En intel·ligència no es diu «ha estat X». Es valoren per separat la **font** i la **informació** (sistema de l'Almirallat):
+
+| Font | | Informació | |
+| --- | --- | --- | --- |
+| **A** | Totalment fiable | **1** | Confirmada per altres fonts |
+| **C** | Bastant fiable | **3** | Possiblement certa |
+| **F** | No es pot jutjar | **6** | No es pot jutjar |
+
+Un butlletí del CCN-CERT confirmat al nostre registre és **A1**. Una captura en un fòrum, **F6**: pot ser certa, però no se'n fa dependre una decisió. I cada indicador té **caducitat**: una adreça IP bloquejada fa dos anys avui pot ser d'una escola.
+
+### Verificar una imatge sense caure en la trampa
+
+Una foto circula com a «avui, inundació al centre». Mètode, sense identificar particulars:
+
+1. **Origen**: cerca inversa. És la primera publicació o una còpia?
+2. **Metadades**, si hi són.
+3. **Lloc**: rètols, matrícules (país, no persona), muntanyes, mobiliari urbà.
+4. **Moment**: ombres, temps que feia, obres, cartells.
+5. **Coherència**: hi ha altres fotos del mateix fet des d'angles diferents?
+
+Metadades reals d'una imatge de prova, abans i després de netejar-la:
+
+```text
+$ exiftool foto.jpg
+Artist        : Anna Exemple
+Software      : Editor 1.0
+Modify Date   : 2026:12:01 10:22:31
+GPS Position  : 41 deg 30' 0.00" N, 2 deg 0' 0.00" E
+
+$ exiftool -all= foto.jpg && exiftool -Artist -GPSPosition foto.jpg
+(cap resultat)
+```
+
+Les xarxes socials les solen eliminar; el correu i els núvols, no. **No tenir-ne** no demostra res, i tenir-ne tampoc: s'editen amb la mateixa facilitat. Les imatges, veus i vídeos generats amb IA fan que «ho sembla» ja no sigui un argument. La defensa és el **procediment**: confirmar una petició estranya per un segon canal conegut.
+
+### Decidir l'RTO i l'RPO amb números
+
+Una botiga en línia factura 24 000 € diaris amb un marge del 30 %, i de mitjana rep 10 comandes per hora:
+
+| Opció | RPO | RTO | Cost anual | Pèrdua per incident |
+| --- | --- | --- | --- | --- |
+| Còpia nocturna | 24 h | 24 h | 1 500 € | 7 200 € de marge i fins a 240 comandes per refer |
+| Còpia cada hora i servidor de reserva | 1 h | 4 h | 6 000 € | 1 200 € i 10 comandes |
+| Rèplica contínua | Segons | 15 min | 22 000 € | 75 € |
+
+Amb un incident l'any, la primera opció costa 1 500 + 7 200 = 8 700 €; la segona, 6 000 + 1 200 = **7 200 €**, i la tercera, 22 075 €. Guanya la segona, i encara més si es compta refer les comandes i la reputació. Amb un incident cada tres anys (3 900, 6 400 i 22 025 € l'any) guanyaria la primera: el resultat depèn de la **freqüència estimada**, que s'ha de justificar. I cap **rèplica** no substitueix una còpia: si es xifren les dades, la rèplica copia el xifratge en segons.
+
+### Exercici de taula: guió
+
+> Divendres, 17:40. Tres persones diuen que els fitxers tenen una extensió estranya. El responsable és de vacances.
+
+| Minut | Injecció | Què s'espera de l'equip |
+| --- | --- | --- |
+| 0 | El que hi ha a dalt | Qui activa el pla? On és el document, si la xarxa ha caigut? |
+| 10 | El servidor de còpies tampoc respon | Hi ha còpia desconnectada? Qui en té la clau? |
+| 20 | Un periodista truca a recepció | Qui parla i què es diu? |
+| 30 | Una nota diu que han copiat dades | Delegat de protecció de dades: comença a comptar el termini de 72 h? |
+| 45 | Direcció demana pagar i «acabar d'una vegada» | Arguments, denúncia, criteri escrit |
+| 60 | Tancament | Tres coses que han anat bé i tres accions amb responsable i data |
+
+L'èxit de l'exercici és **trobar els forats**, no fer-ho perfecte.
+
+## Exercicis resolts
+
+??? example "1. Ordenar la recollida"
+    Arribes a un servidor encès i sospitós. Ordena: imatge del disc, memòria RAM, registres del tallafoc, connexions actives, foto de la pantalla.
+
+    1. Foto de la pantalla i hora (no altera res). 2. **Memòria RAM**, que ja conté processos i connexions. 3. Connexions actives amb ordres, si no s'ha pogut capturar la memòria. 4. Imatge del disc. 5. Registres del tallafoc: són en un altre equip, però cal **demanar que no se sobreescriguin** des del primer moment. Cada ordre executada també deixa rastre: s'apunta.
+
+??? example "2. Fet, inferència o hipòtesi?"
+    a) «L'usuari `mserra` va iniciar sessió a les 02:13:40 UTC.» b) «La Marta va entrar al servidor de matinada.» c) «La contrasenya es podria haver obtingut amb un correu de pesca.»
+
+    a) **Fet**: ho diu el registre. b) **Inferència mal feta**: el registre identifica un **compte**, no una persona. c) **Hipòtesi**: s'ha de comprovar buscant el correu i altres víctimes.
+
+??? example "3. Quan s'ha de notificar?"
+    Dilluns a les 9:00, un proveïdor avisa que fa cinc dies van copiar una base amb noms i DNI dels teus clients. Quan venç el termini del RGPD?
+
+    El responsable (tu) en té constància **dilluns a les 9:00**: el termini acaba **dijous a les 9:00**. Els cinc dies són un problema del contracte amb el proveïdor, que havia d'avisar sense dilació. Si falta informació, es notifica igualment i es completa després. Amb DNI, cal valorar si el risc és alt i s'ha d'avisar també les persones.
+
+??? example "4. Una alumna rep amenaces"
+    Et demanen que «entris al compte» de qui l'amenaça per saber qui és. Què fas?
+
+    No hi entres: seria un delicte i podria invalidar la prova. L'acompanyes, conserves les captures amb adreça, data i usuari, no respons, i ho derives: direcció i protocol del centre, família si és menor, Mossos o 017. L'autoritat judicial pot demanar les dades a la plataforma; tu, no.
+
+??? example "5. Escriure una recomanació útil"
+    Millora: «S'ha de conscienciar els usuaris».
+
+    «Activar l'MFA amb claus FIDO2 per als 14 comptes amb accés remot abans del 31 de gener. Responsable: administració de sistemes. Comprovació: informe del directori amb 14 de 14 comptes i un intent d'accés només amb contrasenya, que ha de fallar. Cost: 14 claus i 6 hores.» La formació hi pot anar **a més**, no en lloc seu.
 
 ## Preguntes de repàs
 

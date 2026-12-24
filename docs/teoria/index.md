@@ -5,7 +5,7 @@ Aquesta secció desenvolupa els **continguts oficials** del mòdul C038 *Ciberse
 - **Teoria del currículum** (aquesta secció): conceptes, metodologies, marc legal i models de referència. Serveix per estudiar i per preparar les proves.
 - **Guia del laboratori** (secció següent del menú): com es fa tot això amb els equips i el programari de l'aula, activitat per activitat.
 
-Cada pàgina indica el resultat d'aprenentatge (RA) que treballa. Al final hi ha un apartat de **complements**, amb el que demanen els criteris d'avaluació i no surt a la llista de continguts, i unes **preguntes de repàs** amb la resposta amagada.
+Cada pàgina indica el resultat d'aprenentatge (RA) que treballa. Al final hi ha un apartat de **complements**, amb el que demanen els criteris d'avaluació i no surt a la llista de continguts, un **aprofundiment** amb casos i sortides reals, **exercicis resolts** i unes **preguntes de repàs** amb la resposta amagada.
 
 | Bloc de continguts | Resultat d'aprenentatge | Guia del laboratori |
 | --- | --- | --- |

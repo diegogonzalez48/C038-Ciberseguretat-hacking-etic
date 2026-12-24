@@ -393,6 +393,186 @@ Si un servei cau: s'atura la prova, s'avisa el contacte d'emergència, es dona e
 
 Un test mira **un moment** i **un abast**. «No s'han trobat vulnerabilitats» no vol dir que no n'hi hagi.
 
+## Aprofundiment
+
+### Què veu l'altra banda quan s'escaneja
+
+Laboratori aïllat: un equip amb un servidor web al port 80, cap servei al 22 i un tallafoc que **descarta** el 3306.
+
+```text
+PORT      STATE     SERVICE  REASON
+22/tcp    closed    ssh      reset ttl 64
+80/tcp    open      http     syn-ack ttl 64
+3306/tcp  filtered  mysql    no-response
+```
+
+La columna `REASON` ensenya la prova darrere de cada estat. La captura feta **a l'equip escanejat**:
+
+```text
+10.70.0.66.40506 > 10.70.0.10.22: Flags [S]
+10.70.0.10.22 > 10.70.0.66.40506: Flags [R.]        ← tancat: respon amb un reset
+10.70.0.66.40506 > 10.70.0.10.80: Flags [S]
+10.70.0.10.80 > 10.70.0.66.40506: Flags [S.]        ← obert
+10.70.0.66.40506 > 10.70.0.10.80: Flags [R]         ← no completa la connexió
+```
+
+Com que l'encaixada no s'acaba, l'**aplicació web no registra res**; el tallafoc i l'IDS, sí. Un comptador de SYN per sobre de 20 per segon va recollir **970** dels 1 000 paquets d'un escaneig de mil ports. Conclusió per a l'equip blau: els registres de l'aplicació no serveixen per veure un escaneig, cal mirar la **xarxa**.
+
+El camp `SERVICE` és només el nom habitual del port. La versió real demana preguntar al servei (`-sV`), i això **sí** que queda als seus registres.
+
+### Puntuar amb CVSS
+
+El vector descriu la vulnerabilitat i la nota en surt sola. Cinc casos calculats amb CVSS 3.1:
+
+| Cas | Vector | Nota |
+| --- | --- | --- |
+| Injecció SQL sense autenticar | `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | **9,8** crítica |
+| Elevació de privilegis local | `AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H` | **7,8** alta |
+| Un client veu dades d'altres (IDOR) | `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` | **6,5** mitjana |
+| XSS reflectit | `AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N` | **6,1** mitjana |
+| SNMP amb comunitat pública, només lectura | `AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N` | **4,3** mitjana |
+
+| Mètrica | Pregunta |
+| --- | --- |
+| **AV** | Des d'on? Xarxa (N), xarxa adjacent (A), local (L), físic (P) |
+| **AC** | Calen condicions especials? |
+| **PR** | Quins privilegis cal tenir abans? |
+| **UI** | Cal que una persona hi faci alguna cosa? |
+| **S** | L'efecte surt del component vulnerable? |
+| **C / I / A** | Impacte en confidencialitat, integritat i disponibilitat |
+
+Errades freqüents: posar `C:H/I:H/A:H` «per si de cas», oblidar `UI:R` a l'XSS i fer servir la nota base com si fos el **risc**. El mateix IDOR amb **CVSS 4.0** dona **7,1** (alta): sempre s'escriu **la versió i el vector**, no només el número.
+
+### Del CVSS al risc
+
+| | Impacte baix | Impacte mitjà | Impacte alt |
+| --- | --- | --- | --- |
+| **Probabilitat alta** | Mitjà | Alt | Crític |
+| **Probabilitat mitjana** | Baix | Mitjà | Alt |
+| **Probabilitat baixa** | Baix | Baix | Mitjà |
+
+La probabilitat surt de l'exposició, de si hi ha exploit públic (EPSS, KEV) i dels controls existents. L'impacte, de **què hi ha** al sistema. Aquell IDOR amb dades de salut: probabilitat alta, impacte alt, **crític**, amb una nota base mitjana.
+
+### Encadenar troballes
+
+Tres troballes que per separat semblen poca cosa:
+
+1. *Baixa*: la web mostra el format dels correus (`nom.cognom@`).
+2. *Mitjana*: el portal no limita els intents.
+3. *Mitjana*: no hi ha MFA a la VPN.
+
+Juntes, són un camí: llista d'usuaris → ruixat amb una contrasenya comuna → accés a la xarxa interna. L'informe ha d'explicar la **cadena** i dir quina baula és més barata de trencar. Aquí, l'MFA inutilitza les altres dues.
+
+### Falsos positius: com es comproven
+
+L'escàner diu «OpenSSH 9.6 vulnerable a CVE-…». Abans d'escriure-ho:
+
+```bash
+ssh -V                                   # versió anunciada
+apt changelog openssh-server | grep CVE  # Debian i Ubuntu: hi surt corregida?
+rpm -q --changelog openssh | grep CVE    # AlmaLinux i RHEL
+```
+
+| Resultat | Què s'escriu |
+| --- | --- |
+| La distribució l'ha corregida | No és una troballa. S'anota com a fals positiu, amb la prova |
+| No corregida i accessible | Troballa, amb versió exacta |
+| No corregida, però la funció està desactivada | Observació: risc baix, actualitzar igualment |
+| No es pot comprovar | «Possible, pendent de confirmar». **Mai** com a certa |
+
+### Contrasenyes: el que pot fer cadascú
+
+| Escenari | Ritme | Què el frena |
+| --- | --- | --- |
+| En línia, contra el servei | Pocs intents per minut | Límit, bloqueig, MFA |
+| Ruixat, una contrasenya per a tothom | Un intent per compte cada estona | Llista de contrasenyes prohibides, MFA, alerta global i no per compte |
+| Fora de línia, resum ràpid (NTLM, SHA-256) | Milers de milions per segon | **Longitud**; res més no hi arriba |
+| Fora de línia, resum lent (Argon2id, bcrypt) | Pocs milers per segon | La mateixa funció |
+
+Una contrasenya aleatòria de 8 lletres i xifres (62⁸ combinacions, uns 48 bits) dura com a molt **6 hores** a 10 000 milions d'intents per segon. Amb 12 caràcters, **10 000 anys**. Per això, a l'informe, la recomanació no és «posar símbols», sinó longitud, llista de prohibides, MFA i una funció lenta per desar-les.
+
+Quan un test inclou contrasenyes, es lliuren **estadístiques** («el 34 % surten en un diccionari públic»), mai la llista d'usuaris amb la seva contrasenya.
+
+### Atac i defensa, cara a cara
+
+| Tècnica | Rastre que deixa | Detecció | Correcció de fons |
+| --- | --- | --- | --- |
+| Escaneig de ports | Molts SYN i pocs establerts | Llindar al tallafoc o IDS | Segmentació, menys serveis |
+| ARP spoofing | Una MAC amb dues IP; ARP sense petició prèvia | DAI, arpwatch | DAI i xifratge |
+| Ruixat de contrasenyes | Molts comptes, un origen, un error cadascun | Agrupar errors **per origen** | MFA |
+| Injecció SQL | Cometes, `UNION`, molts errors 500 | WAF, registre de l'aplicació | Consultes parametritzades |
+| Elevació de privilegis | Canvi de grup, `sudo` inusual | `auditd`, 4672, 4732 | Pedaços, mínim privilegi |
+| Moviment lateral | Connexions entre estacions | Tallafoc local amb registre | Bloqueig entre estacions, comptes separats |
+| Comandament i control | Connexions regulars al mateix destí | Regularitat i domini nou | Sortida filtrada per *proxy* |
+
+En un exercici **porpra**, cada fila es converteix en tres preguntes: s'ha fet?, s'ha vist?, quant s'ha trigat? La resposta «s'ha fet i ningú ho ha vist» és una troballa per si mateixa, encara que l'atac fallés.
+
+### El dret, amb casos
+
+| Situació | Valoració orientativa |
+| --- | --- |
+| Entrar al Wi-Fi obert d'un bar i navegar | Permès per a clients |
+| Capturar el trànsit dels altres clients | Interceptació de transmissions no públiques: **197 bis** |
+| Provar `admin/admin` a l'encaminador del veí | Encara que funcioni i no es toqui res, accés sense autorització: **197 bis** |
+| Baixar i provar una eina al propi laboratori | Legal: la finalitat no és delictiva |
+| Vendre accessos a servidors compromesos | **197 ter** |
+| Tombar el web de l'institut el dia de l'examen | **264 bis**, i responsabilitat civil |
+| Un client autoritza provar una aplicació allotjada en un proveïdor de núvol | Cal mirar també la **política de proves del proveïdor** |
+| El client autoritza, però el servidor és d'una altra empresa | L'autorització **no val**: l'ha de donar qui n'és titular |
+
+### IA en les proves de seguretat
+
+Els assistents ajuden a resumir registres, explicar codi i redactar. Tres límits:
+
+- **Dades**: res del client a un servei extern sense permís escrit.
+- **Veracitat**: s'inventen CVE, opcions i referències. Tot es comprova a la font.
+- **Responsabilitat**: qui signa l'informe respon de cada línia, l'hagi escrit qui l'hagi escrit. Un agent que executa ordres sol ha de tenir l'**abast** imposat per la xarxa, no per una instrucció.
+
+### Una troballa ben escrita
+
+> **T-03. Un client pot veure les factures d'altres clients**
+>
+> **Gravetat:** mitjana, 6,5 (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N). **Prioritat:** crítica, perquè afecta les dades fiscals de tots els clients.
+>
+> **Descripció.** L'aplicació mostra la factura indicada a l'adreça sense comprovar de qui és.
+>
+> **Evidència.** Amb el compte de prova `client-a`, canviant el número s'ha obtingut una factura de `client-b`, també de prova. Captura 7, 14/12/2026, 16:20.
+>
+> **Causa.** La consulta filtra per número de factura i no per client (CWE-639).
+>
+> **Recomanació.** Afegir a la consulta el client de la sessió i revisar les altres sis pantalles que reben un identificador. Mentrestant, desactivar la descàrrega.
+>
+> **Verificació.** Repetir la prova: ha de respondre 404.
+
+Fixeu-vos que s'han fet servir **dos comptes de prova**: no ha calgut veure cap dada real.
+
+## Exercicis resolts
+
+??? example "1. És dins de l'abast?"
+    Abast: `botiga.example` i 192.0.2.0/28. Exclusions: denegació de servei i el proveïdor de pagament. Classifica: a) 192.0.2.14; b) 192.0.2.20; c) `blog.botiga.example`, que apunta a 198.51.100.7; d) la pàgina de pagament que s'obre dins de la botiga.
+
+    a) **Sí**: el /28 va de la .0 a la .15. b) **No**: és fora del /28. c) **Dubtós**: el nom és un subdomini, però l'adreça és d'un tercer. S'atura i es pregunta. d) **No**: està exclosa. En cas de dubte, sempre per escrit.
+
+??? example "2. Calcular el vector"
+    Una impressora permet, des de la mateixa xarxa i sense contrasenya, descarregar els documents escanejats. No es poden modificar ni aturar la impressora.
+
+    `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` si s'hi arriba encaminant; si només és accessible des del mateix segment, `AV:A`. Amb `AV:N` dona **7,5** (alta) i amb `AV:A`, **6,5** (mitjana). La pregunta clau és si el protocol és encaminable, no on era l'auditor.
+
+??? example "3. El ruixat que ningú va veure"
+    240 comptes, un error a cadascun entre les 7:55 i les 8:10, tots des de la mateixa adreça. El bloqueig salta amb 5 errors. Per què no va avisar i què proposes?
+
+    Cada compte només en té un: mai no s'arriba a 5. Cal una regla que compti **comptes diferents per origen**: per exemple, més de 10 en 10 minuts. L'hora d'entrada és triada per confondre's amb errors normals. Després: comprovar si algun dels 240 va **entrar** des d'aquella adreça.
+
+??? example "4. Una mala evidència"
+    L'informe porta una captura amb 50 clients reals per demostrar una injecció SQL. Què hi ha malament?
+
+    Vulnera la **minimització**: n'hi havia prou amb el nombre de files (`COUNT(*)`), els noms de les columnes o una fila tapada. A més, l'informe passa a contenir dades personals i s'ha de protegir com a tal. Se substitueix la captura, s'esborra l'original i s'avisa el client.
+
+??? example "5. Prioritzar la proposta de millora"
+    Tens 10 dies i: MFA a la VPN (2 dies), segmentar la xarxa (30 dies), tancar Telnet en 8 commutadors (1 dia), canviar una contrasenya per defecte (10 minuts), formació (5 dies). Què proposes?
+
+    Avui: la contrasenya. Aquesta setmana: Telnet i MFA (3 dies). Amb la resta, el **disseny** de la segmentació i una primera zona per als servidors de còpies. La formació, al mes següent. Es presenta amb el que queda pendent i el risc que s'accepta mentrestant, signat per direcció.
+
 ## Preguntes de repàs
 
 ??? question "Trobes un servidor sense contrasenya a Internet i hi entres per avisar el propietari. És hacking ètic?"
