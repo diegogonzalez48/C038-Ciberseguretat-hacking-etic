@@ -54,6 +54,10 @@ Davant d'un escenari (per exemple, ransomware que xifra un servidor de fitxers),
 detecció, contenció (aïllar), eradicació, recuperació des de còpies i comunicació. Es mesura si es compleixen
 l'RTO i l'RPO acordats i què caldria millorar.
 
+!!! tip "De la taula al teclat: Còpies segures"
+    El [lab 4 de Còpies segures](https://diegogonzalez48.github.io/Copies-Segures/labs/lab4-simulacre/) és aquest mateix escenari fet de debò, en una màquina d'un sol ús: contenir, desar proves, triar la còpia bona i restaurar amb cronòmetre. Dura unes 3 hores, és opcional i no obris la solució abans de fer-lo. Les
+    [plantilles](https://diegogonzalez48.github.io/Copies-Segures/annexos/plantilles/) de pla, registre i informe també serveixen per a la Pt8.2.
+
 ## 5. Presentació
 
 Cada equip presenta l'informe i el pla davant de «direcció» (el professorat) en uns 10 minuts, i el document
