@@ -87,6 +87,10 @@ spiderfoot -l 127.0.0.1:5001   # interfície web per automatitzar consultes OSIN
 Casos d'ús legítims: avaluar l'exposició d'una empresa a l'enginyeria social, investigar un cas de
 ciberassetjament (amb els cossos policials), verificar la identitat d'un perfil fraudulent.
 
+!!! tip "Una font oberta que s'oblida: la història de Git"
+    Material opcional. Un secret esborrat d'un repositori continua als commits anteriors. Al [lab 1 de Git segur](https://diegogonzalez48.github.io/Git-Segur/labs/lab1-clau/) el busques i el treus d'un repositori inventat, i al [lab 2](https://diegogonzalez48.github.io/Git-Segur/labs/lab2-heretat/) revises un repositori amb deu errors.
+    Es fan al teu equip, sense Internet. Provar una clau trobada en un repositori d'altri és accedir a un sistema sense permís.
+
 ## 5. Ciberintel·ligència
 
 La **intel·ligència d'amenaces** (CTI) transforma dades sobre atacs en coneixement per decidir.
