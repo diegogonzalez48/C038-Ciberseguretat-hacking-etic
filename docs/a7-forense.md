@@ -64,6 +64,11 @@ La **línia de temps** (amb **Plaso**) ordena tots els esdeveniments en una sola
 passar, quan i per on va entrar l'atacant. Els **indicadors de compromís** extrets es relacionen amb les
 tècniques d'ATT&CK observades a l'A6: així es tanca el cercle entre atac i detecció.
 
+!!! tip "Practica-ho: un servidor i una hora de trànsit"
+    Material opcional. Al [lab 1 d'Incidents segurs](https://diegogonzalez48.github.io/Incidents-Segurs/labs/lab1/) reconstrueixes una intrusió ajuntant registres de fusos horaris diferents, i la [L3](https://diegogonzalez48.github.io/Incidents-Segurs/l3-proves/) té un guió de recull amb empremtes.
+
+    Al [lab 2 de Trànsit segur](https://diegogonzalez48.github.io/Transit-Segur/labs/lab2/) busques l'equip compromès en una captura. Cada grup té dades diferents.
+
 ## 5. L'informe forense
 
 Resum, abast, metodologia, inventari d'evidències amb resums, línia de temps, **causa arrel**, impacte i
