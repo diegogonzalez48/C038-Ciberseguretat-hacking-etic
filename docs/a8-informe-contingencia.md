@@ -33,6 +33,9 @@ Segons el tipus d'entitat i d'incident, hi ha obligacions de notificar:
 - **CSIRT de referència**: INCIBE-CERT (ciutadania i empreses), CCN-CERT (sector públic), l'Agència de
   Ciberseguretat de Catalunya i els CSIRT sectorials.
 
+!!! tip "Terminis i simulacre: Incidents segurs"
+    Material opcional. La [L5](https://diegogonzalez48.github.io/Incidents-Segurs/l5-avisar/) explica a qui s'avisa i quan, amb un guió que calcula els terminis. El [lab 2](https://diegogonzalez48.github.io/Incidents-Segurs/labs/lab2/) és un exercici de taula a punt per jugar, útil per a l'apartat 4.
+
 ## 3. Continuïtat i contingència
 
 | Concepte | Significat |
