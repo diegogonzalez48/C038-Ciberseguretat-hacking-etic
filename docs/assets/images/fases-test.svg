@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Un test d&#x27;intrusió comença i acaba amb papers</title>
+<desc id="d">Preacord, reconeixement, escaneig, anàlisi, explotació, postexplotació i informe. Sense autorització signada no es pot començar. Després de l&#x27;informe es corregeix i es torna a provar.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker></defs>
+<rect x="1" y="1" width="798" height="418" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Un test d&#x27;intrusió comença i acaba amb papers</text>
+<rect x="28.0" y="68.0" width="168.0" height="72" rx="9" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.8"/>
+<text x="112.0" y="100.25" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">1 · Preacord</text>
+<text x="112.0" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">abast, dates, permís</text>
+<rect x="220.0" y="68.0" width="168.0" height="72" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="304.0" y="100.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">2 · Reconeixement</text>
+<text x="304.0" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">què és públic</text>
+<polyline points="198.0,104 218.0,104" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="412.0" y="68.0" width="168.0" height="72" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="496.0" y="100.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">3 · Escaneig</text>
+<text x="496.0" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">què respon</text>
+<polyline points="390.0,104 410.0,104" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="604.0" y="68.0" width="168.0" height="72" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.8"/>
+<text x="688.0" y="100.25" font-size="15" fill="#6a3d9a" text-anchor="middle" font-weight="700">4 · Anàlisi</text>
+<text x="688.0" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">què és vulnerable</text>
+<polyline points="582.0,104 602.0,104" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="220.0" y="194.0" width="168.0" height="72" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="304.0" y="226.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">7 · Informe</text>
+<text x="304.0" y="245.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">risc i solució</text>
+<rect x="412.0" y="194.0" width="168.0" height="72" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="496.0" y="226.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">6 · Postexplotació</text>
+<text x="496.0" y="245.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">fins on s&#x27;arriba</text>
+<rect x="604.0" y="194.0" width="168.0" height="72" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="688.0" y="226.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">5 · Explotació</text>
+<text x="688.0" y="245.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">només si aporta</text>
+<polyline points="688.0,142 688.0,191" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<polyline points="602.0,230 582.0,230" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<polyline points="410.0,230 390.0,230" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="28.0" y="194.0" width="168.0" height="72" rx="9" fill="#00695c" stroke="#00695c" stroke-width="1.8"/>
+<text x="112.0" y="226.25" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">Segona prova</text>
+<text x="112.0" y="245.25" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">s&#x27;ha corregit?</text>
+<polyline points="218.0,230 198.0,230" fill="none" stroke="#00695c" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="28" y="156" width="560" height="24" rx="6" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="308" y="173" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">Sense autorització escrita, a partir d&#x27;aquí pot ser delicte</text>
+<rect x="28" y="286" width="744" height="84" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="310" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">L&#x27;abast diu què es pot tocar, quan i amb qui es parla si alguna cosa cau.</text>
+<text x="44" y="332" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Una prova que pot aturar un servei s&#x27;acorda abans. Si no aporta res a l&#x27;informe, no es fa.</text>
+<text x="44" y="354" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">El que es troba es protegeix: les dades del client s&#x27;esborren quan s&#x27;acaba.</text>
+<text x="400" y="400" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">El producte de la feina és l&#x27;informe, no haver entrat.</text>
+</svg>

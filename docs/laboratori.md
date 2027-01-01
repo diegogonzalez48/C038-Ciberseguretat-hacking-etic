@@ -30,24 +30,27 @@ Cada enunciat fixa, com faria un contracte real:
 
 ## L'entorn de les pràctiques
 
-```text
-            Xarxa del centre (sense accés des de la VLAN 700)
-                         ╳
- ┌───────────────────────┴──────────────────────────────┐
- │ Proxmox VE 9.3 · vmbr0 VLAN-aware                     │
- │                                                       │
- │  VLAN 700 · 10.70.0.0/24 (atac, aïllada)              │
- │   kali      10.70.0.5    Kali Linux                   │
- │   meta2     10.70.0.10   Metasploitable 2             │
- │   docker    10.70.0.20   DVWA i Juice Shop            │
- │   dc01      10.70.0.30   Windows Server 2025 (0374)   │
- │   srv-web   10.70.0.40   còpia dels serveis de 0375   │
- │                                                       │
- │  VLAN 701 · topologia física aïllada (0370)           │
- │   Catalyst 2900/3500 XL, 2960 (SPAN), Aironet 1200,   │
- │   DIR-882 amb OpenWrt, IPFire/OPNsense                │
- └───────────────────────────────────────────────────────┘
-```
+[![Kali i els objectius a la VLAN 700, els equips físics a la 701, i cap camí cap a la xarxa del centre](assets/images/laboratori-c038.svg){ width="800" loading=lazy }](assets/images/laboratori-c038.svg)
+
+??? note "El mateix esquema, amb tots els detalls"
+    ```text
+                Xarxa del centre (sense accés des de la VLAN 700)
+                             ╳
+     ┌───────────────────────┴──────────────────────────────┐
+     │ Proxmox VE 9.3 · vmbr0 VLAN-aware                     │
+     │                                                       │
+     │  VLAN 700 · 10.70.0.0/24 (atac, aïllada)              │
+     │   kali      10.70.0.5    Kali Linux                   │
+     │   meta2     10.70.0.10   Metasploitable 2             │
+     │   docker    10.70.0.20   DVWA i Juice Shop            │
+     │   dc01      10.70.0.30   Windows Server 2025 (0374)   │
+     │   srv-web   10.70.0.40   còpia dels serveis de 0375   │
+     │                                                       │
+     │  VLAN 701 · topologia física aïllada (0370)           │
+     │   Catalyst 2900/3500 XL, 2960 (SPAN), Aironet 1200,   │
+     │   DIR-882 amb OpenWrt, IPFire/OPNsense                │
+     └───────────────────────────────────────────────────────┘
+    ```
 
 Les adreces són un exemple: cada enunciat dona les teves. La passarel·la de la VLAN 700 no encamina cap a la
 xarxa del centre; la primera tasca de l'A1 és **comprovar-ho**.
