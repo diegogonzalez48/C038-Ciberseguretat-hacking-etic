@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">L&#x27;incident, en una línia de temps</title>
+<desc id="d">L&#x27;última còpia bona marca l&#x27;RPO. Des de l&#x27;incident fins a tornar a donar servei hi ha l&#x27;RTO, que ha de ser més petit que l&#x27;MTD, el màxim que l&#x27;organització suporta. A sota, les fases de la resposta.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker></defs>
+<rect x="1" y="1" width="798" height="438" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">L&#x27;incident, en una línia de temps</text>
+<polyline points="40,150 768,150" fill="none" stroke="#17313a" stroke-width="3" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<circle cx="110" cy="150" r="8" fill="#00695c"/>
+<text x="110" y="178" font-size="14" fill="#00695c" text-anchor="middle" font-weight="700">Última còpia bona</text>
+<text x="110" y="197" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">02:00</text>
+<circle cx="330" cy="150" r="8" fill="#b3261e"/>
+<text x="330" y="178" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="700">Incident</text>
+<text x="330" y="197" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10:00</text>
+<circle cx="590" cy="150" r="8" fill="#0b57a4"/>
+<text x="590" y="178" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="700">Servei recuperat</text>
+<text x="590" y="197" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">16:00</text>
+<circle cx="710" cy="150" r="8" fill="#a34700"/>
+<text x="710" y="178" font-size="14" fill="#a34700" text-anchor="middle" font-weight="700">Límit</text>
+<text x="710" y="197" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">22:00</text>
+<rect x="110" y="104" width="217" height="27" rx="5" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.7"/>
+<text x="220.0" y="123" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="700">RPO · 8 h de dades perdudes</text>
+<rect x="330" y="104" width="257" height="27" rx="5" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.7"/>
+<text x="460.0" y="123" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="700">RTO · 6 h aturats</text>
+<rect x="330" y="70" width="377" height="27" rx="5" fill="#fdeedd" stroke="#a34700" stroke-width="1.7"/>
+<text x="520.0" y="89" font-size="14" fill="#a34700" text-anchor="middle" font-weight="700">MTD · el màxim que aguantem, 12 h</text>
+<rect x="28.0" y="218.0" width="163.5" height="64" rx="9" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.8"/>
+<text x="109.75" y="246.25" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">Contenir</text>
+<text x="109.75" y="265.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">aïllar, no apagar</text>
+<rect x="221.5" y="218.0" width="163.5" height="64" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="303.25" y="246.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">Eradicar</text>
+<text x="303.25" y="265.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">forat i comptes</text>
+<polyline points="193.5,250 219.5,250" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="415.0" y="218.0" width="163.5" height="64" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="496.75" y="246.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Recuperar</text>
+<text x="496.75" y="265.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">còpia neta, vigilant</text>
+<polyline points="387.0,250 413.0,250" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="608.5" y="218.0" width="163.5" height="64" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="690.25" y="246.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">Aprendre</text>
+<text x="690.25" y="265.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">què canviem?</text>
+<polyline points="580.5,250 606.5,250" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="28" y="302" width="744" height="106" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="326" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Restaurar abans d&#x27;eradicar vol dir tornar-se a infectar: l&#x27;atacant encara té la porta oberta.</text>
+<text x="44" y="348" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">La còpia de la nit no compleix un RPO d&#x27;una hora. L&#x27;RTO s&#x27;ha de mesurar amb un simulacre.</text>
+<text x="44" y="370" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Si hi ha dades personals amb risc, 72 hores per notificar-ho a l&#x27;autoritat de control (RGPD, article 33).</text>
+<text x="44" y="392" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">I la còpia bona pot no ser l&#x27;última: l&#x27;atacant potser ja hi era a dins.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">El laboratori no té sortida, i s&#x27;ha de demostrar</title>
+<desc id="d">La VLAN 700 té Kali i els objectius: Metasploitable, DVWA i Juice Shop, dc01 i srv-web. La VLAN 701 té els equips de xarxa físics. Cap de les dues no té camí cap a la xarxa del centre.</desc>
+<defs><marker id="f48606a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#48606a"/></marker></defs>
+<rect x="1" y="1" width="798" height="468" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">El laboratori no té sortida, i s&#x27;ha de demostrar</text>
+<rect x="28" y="62" width="744" height="44" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="400" y="90" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">Xarxa del centre i internet</text>
+<polyline points="400,108 400,152" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="400" cy="130" r="13" fill="#b3261e"/><path d="M395 125l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<text x="424" y="135" font-size="14" fill="#b3261e" text-anchor="start" font-weight="600">sense encaminament</text>
+<rect x="28" y="156" width="480" height="226" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="42" y="179" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">VLAN 700 · 10.70.0.0/24 · Proxmox</text>
+<rect x="526" y="156" width="246" height="226" rx="12" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<text x="540" y="179" font-size="15" fill="#6a3d9a" text-anchor="start" font-weight="700">VLAN 701 · equips físics</text>
+<rect x="72" y="259" width="40" height="27" rx="3" fill="#17313a"/><rect x="76" y="263" width="32" height="19" fill="#fff"/><path d="M88 286h8v5h7v4h-22v-4h7z" fill="#17313a"/>
+<text x="92" y="320" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">kali</text>
+<text x="92" y="339" font-size="14" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">.5</text>
+<rect x="222" y="190" width="270" height="40" rx="7" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="236" y="215" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">meta2</text>
+<text x="302" y="215" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">.10</text>
+<text x="346" y="215" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">Metasploitable 2</text>
+<polyline points="122,276 218,210" fill="none" stroke="#48606a" stroke-width="2" stroke-linejoin="round" marker-end="url(#f48606a)"/>
+<rect x="222" y="237" width="270" height="40" rx="7" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="236" y="262" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">docker</text>
+<text x="302" y="262" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">.20</text>
+<text x="346" y="262" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">DVWA i Juice Shop</text>
+<polyline points="122,276 218,257" fill="none" stroke="#48606a" stroke-width="2" stroke-linejoin="round" marker-end="url(#f48606a)"/>
+<rect x="222" y="284" width="270" height="40" rx="7" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="236" y="309" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">dc01</text>
+<text x="302" y="309" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">.30</text>
+<text x="346" y="309" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">Windows Server 2025</text>
+<polyline points="122,276 218,304" fill="none" stroke="#48606a" stroke-width="2" stroke-linejoin="round" marker-end="url(#f48606a)"/>
+<rect x="222" y="331" width="270" height="40" rx="7" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+<text x="236" y="356" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">srv-web</text>
+<text x="302" y="356" font-size="14" fill="#48606a" text-anchor="start" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">.40</text>
+<text x="346" y="356" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">còpia dels serveis</text>
+<polyline points="122,276 218,351" fill="none" stroke="#48606a" stroke-width="2" stroke-linejoin="round" marker-end="url(#f48606a)"/>
+<text x="542" y="212" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Commutadors Catalyst</text>
+<text x="542" y="230" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">port mirall</text>
+<text x="542" y="254" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Aironet 1200</text>
+<text x="542" y="272" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Wi-Fi antic</text>
+<text x="542" y="296" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">DIR-882</text>
+<text x="542" y="314" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">OpenWrt</text>
+<text x="542" y="338" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">IPFire, OPNsense</text>
+<text x="542" y="356" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">tallafocs</text>
+<rect x="28" y="398" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="422" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">Primera tasca de l&#x27;A1: comprovar, des de kali, que no s&#x27;arriba a fora. Si s&#x27;hi arriba, s&#x27;atura tot i s&#x27;avisa.</text>
+<text x="44" y="444" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Les adreces són d&#x27;exemple. Només es toquen els objectius que surten al teu abast signat.</text>
+</svg>

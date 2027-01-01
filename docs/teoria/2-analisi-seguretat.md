@@ -36,6 +36,8 @@ El **hacking ètic** fa servir les tècniques d'un atacant, amb permís, per tro
 
 ### Fases d'un test d'intrusió
 
+[![De l'autorització a l'informe i la segona prova, en set fases](../assets/images/fases-test.svg){ width="800" loading=lazy }](../assets/images/fases-test.svg)
+
 1. **Preacord**: abast, regles, dates, contactes, autorització.
 2. **Reconeixement**.
 3. **Escaneig i enumeració**.

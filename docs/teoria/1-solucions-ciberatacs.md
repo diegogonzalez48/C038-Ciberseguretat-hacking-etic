@@ -49,6 +49,8 @@ Bloquejar un resum atura **aquell** fitxer; detectar la tècnica atura **aquell 
 
 ### Conservar les evidències
 
+[![De més a menys volàtil: registres de la CPU, memòria, temporals, disc, registres remots i còpies](../assets/images/ordre-volatilitat.svg){ width="800" loading=lazy }](../assets/images/ordre-volatilitat.svg)
+
 **Ordre de volatilitat** (RFC 3227): primer el que desapareix abans.
 
 1. Registres del processador i memòria cau.
@@ -231,10 +233,7 @@ La web profunda és normal i molt gran; la fosca n'és una part petita.
 
 El trànsit passa per tres nodes amb **capes de xifratge**, i cada node només sap qui té al costat:
 
-```text
-client ──► node d'entrada ──► node intermedi ──► node de sortida ──► web
-           sap qui ets        no sap res         sap on vas
-```
+[![El node d'entrada sap qui ets, el de sortida sap on vas, i cap no sap les dues coses](../assets/images/tor-nodes.svg){ width="800" loading=lazy }](../assets/images/tor-nodes.svg)
 
 - El node de sortida veu el trànsit si no va per HTTPS.
 - Els **serveis de ceba** (`.onion`) no surten de la xarxa: tampoc no se sap on és el servidor.
@@ -323,10 +322,7 @@ L'**anàlisi d'impacte en el negoci** (BIA) decideix què és crític.
 | **RPO** | Dades que ens podem permetre perdre, en temps |
 | **MTD** | Aturada màxima que l'organització suporta |
 
-```text
- última còpia          incident             servei recuperat
-     │◄──── RPO ────►│◄────────── RTO ──────────►│
-```
+[![RPO, RTO i MTD en una línia de temps, i les fases de la resposta a sota](../assets/images/temps-incident.svg){ width="800" loading=lazy }](../assets/images/temps-incident.svg)
 
 L'RTO ha de ser més petit que l'MTD. Un RPO d'una hora no es compleix amb una còpia nocturna.
 

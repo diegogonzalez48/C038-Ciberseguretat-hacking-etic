@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Primer, el que desapareix abans</title>
+<desc id="d">L&#x27;ordre de volatilitat de l&#x27;RFC 3227: registres del processador, memòria i connexions, fitxers temporals, disc, registres remots, configuració i còpies de seguretat.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="430" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Primer, el que desapareix abans</text>
+<rect x="28" y="62" width="744" height="37" rx="7" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<circle cx="48" cy="80" r="13" fill="#b3261e"/>
+<text x="48" y="85" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="70" y="86" font-size="14.5" fill="#b3261e" text-anchor="start" font-weight="700">Registres de la CPU</text>
+<text x="372" y="86" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">gairebé mai es poden agafar</text>
+<text x="760" y="86" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">mil·lisegons</text>
+<rect x="42" y="106" width="730" height="37" rx="7" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<circle cx="62" cy="124" r="13" fill="#b3261e"/>
+<text x="62" y="129" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="84" y="130" font-size="14.5" fill="#b3261e" text-anchor="start" font-weight="700">Memòria, processos i connexions</text>
+<text x="372" y="130" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">claus, programes, qui hi ha connectat</text>
+<text x="760" y="130" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">fins que s&#x27;apaga</text>
+<rect x="56" y="150" width="716" height="37" rx="7" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<circle cx="76" cy="168" r="13" fill="#a34700"/>
+<text x="76" y="173" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="98" y="174" font-size="14.5" fill="#a34700" text-anchor="start" font-weight="700">Fitxers temporals</text>
+<text x="372" y="174" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">poden desaparèixer en reiniciar</text>
+<text x="760" y="174" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">fins al reinici</text>
+<rect x="70" y="194" width="702" height="37" rx="7" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<circle cx="90" cy="212" r="13" fill="#0b57a4"/>
+<text x="90" y="217" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="112" y="218" font-size="14.5" fill="#0b57a4" text-anchor="start" font-weight="700">Disc</text>
+<text x="372" y="218" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">còpia exacta i resum abans de tocar-lo</text>
+<text x="760" y="218" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">fins que s&#x27;hi escriu</text>
+<rect x="84" y="238" width="688" height="37" rx="7" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<circle cx="104" cy="256" r="13" fill="#6a3d9a"/>
+<text x="104" y="261" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="126" y="262" font-size="14.5" fill="#6a3d9a" text-anchor="start" font-weight="700">Registres remots</text>
+<text x="372" y="262" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">si són a part, no els ha tocat</text>
+<text x="760" y="262" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">dies o mesos</text>
+<rect x="98" y="282" width="674" height="37" rx="7" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="118" cy="300" r="13" fill="#00695c"/>
+<text x="118" y="305" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<text x="140" y="306" font-size="14.5" fill="#00695c" text-anchor="start" font-weight="700">Còpies de seguretat</text>
+<text x="372" y="306" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">com era abans</text>
+<text x="760" y="306" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">anys</text>
+<rect x="28" y="334" width="744" height="84" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="358" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">No apaguis l&#x27;equip per costum: s&#x27;esborraria el punt 2. Aïlla&#x27;l de la xarxa i captura la memòria.</text>
+<text x="44" y="380" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Apunta qui, què, quan i el resum SHA-256 de cada evidència: és la cadena de custòdia.</text>
+<text x="44" y="402" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Segons l&#x27;RFC 3227, que també hi inclou la configuració física i la topologia.</text>
+</svg>
